@@ -32,13 +32,18 @@ const navLabels: Record<string, string> = {
   search: t.nav.search,
 };
 
+const pageSuffix = (pageNumber: string | number) =>
+  locale.startsWith("zh")
+    ? `（${t.pagination.page} ${pageNumber} 页）`
+    : ` (${t.pagination.page.toLowerCase()} ${pageNumber})`;
+
 // if breadcrumb is Home > Posts > [page] <etc>
 // replace Posts with localized "Posts (page number)"
 if (breadcrumbList[0] === "posts") {
   breadcrumbList.splice(
     0,
     2,
-    `${t.nav.posts} (${t.pagination.page.toLowerCase()} ${breadcrumbList[1] || 1})`
+    `${t.nav.posts}${pageSuffix(breadcrumbList[1] || 1)}`
   );
 }
 
@@ -48,10 +53,8 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
   breadcrumbList.splice(
     1,
     3,
-    `${decodeSegment(breadcrumbList[1])} ${
-      Number(breadcrumbList[2]) === 1
-        ? ""
-        : `(${t.pagination.page.toLowerCase()} ${breadcrumbList[2]})`
+    `${decodeSegment(breadcrumbList[1])}${
+      Number(breadcrumbList[2]) === 1 ? "" : pageSuffix(breadcrumbList[2])
     }`
   );
 }
